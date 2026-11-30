@@ -24,14 +24,53 @@ video {
   border-radius: 14px;
 }
 p { color: #bbb; }
+.booster {
+  width: 90%;
+  max-width: 400px;
+  margin-top: 20px;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #ff4d88;
+}
 </style>
 </head>
 <body>
 <h1>A Special Video ❤️</h1>
-<video controls playsinline preload="metadata">
-  <source src="https://github.com/jaydenbex-dotcom/my-video-link/releases/download/v1.0/Whatsapp.Video.2026-11-29.at.12.33.11.PM.mp4" type="video/mp4">
+
+<video id="video" controls playsinline preload="metadata">
+  <source src="VIDEO_URL_HERE" type="video/mp4">
   Your browser does not support video playback.
 </video>
+
+<div class="booster">
+  <p>🔊 Volume Booster: <span id="level">100%</span></p>
+  <input id="volume" type="range" min="0" max="300" value="100">
+</div>
+
 <p>Made with love ❤️</p>
+
+<script>
+const video = document.getElementById("video");
+const slider = document.getElementById("volume");
+const level = document.getElementById("level");
+
+let audioContext, gainNode, source;
+
+slider.addEventListener("input", () => {
+  level.textContent = slider.value + "%";
+
+  if (!audioContext) {
+    audioContext = new AudioContext();
+    source = audioContext.createMediaElementSource(video);
+    gainNode = audioContext.createGain();
+    source.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+  }
+
+  audioContext.resume();
+  gainNode.gain.value = slider.value / 100;
+});
+</script>
 </body>
 </html>
